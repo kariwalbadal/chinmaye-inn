@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-30T00:49:40.822Z",
+  "updated": "2026-11-30T14:09:09.038Z",
   "night": "tonight",
   "checkin": "2026-11-30",
   "roomName": "Deluxe Suite",
-  "direct": 3850,
-  "strikethrough": 7000,
+  "direct": 3410,
+  "strikethrough": 6200,
   "otas": [],
   "savingsPct": null,
   "available": true,
@@ -17,9 +17,9 @@
       "rate": null
     },
     "deluxe": {
-      "rate": 3850,
-      "rack": 7000,
-      "left": 1,
+      "rate": 3410,
+      "rack": 6200,
+      "left": 4,
       "roomName": "Deluxe Suite"
     }
   },
