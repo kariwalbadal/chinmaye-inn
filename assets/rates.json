@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-01T08:44:20.284Z",
+  "updated": "2026-12-02T07:07:18.050Z",
   "night": "tonight",
-  "checkin": "2026-12-01",
+  "checkin": "2026-12-02",
   "roomName": "Business Class Room",
   "direct": 2255,
   "strikethrough": 4100,
@@ -13,19 +13,19 @@
     "business": {
       "rate": 2255,
       "rack": 4100,
-      "left": 5,
+      "left": 4,
       "roomName": "Business Class Room"
     },
     "executive": {
       "rate": 2530,
       "rack": 4600,
-      "left": 5,
+      "left": 4,
       "roomName": "Executive Class Room"
     },
     "deluxe": {
       "rate": 3850,
       "rack": 7000,
-      "left": 2,
+      "left": 3,
       "roomName": "Deluxe Suite"
     }
   },
