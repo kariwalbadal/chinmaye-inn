@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T19:59:05.298Z",
+  "updated": "2026-12-04T08:45:31.604Z",
   "night": "tonight",
   "checkin": "2026-12-04",
   "roomName": "Business Class Room",
@@ -19,7 +19,7 @@
     "executive": {
       "rate": 2530,
       "rack": 4600,
-      "left": 4,
+      "left": 3,
       "roomName": "Executive Class Room"
     },
     "deluxe": {
