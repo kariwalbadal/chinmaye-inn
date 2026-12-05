@@ -1,29 +1,29 @@
 {
-  "updated": "2026-12-05T12:22:54.718Z",
+  "updated": "2026-12-05T22:25:34.755Z",
   "night": "tonight",
-  "checkin": "2026-12-05",
-  "roomName": "Business Class Room",
-  "direct": 1265,
-  "strikethrough": 2300,
+  "checkin": "2026-12-06",
+  "roomName": "Executive Class Room",
+  "direct": 1815,
+  "strikethrough": 3300,
   "otas": [],
   "savingsPct": null,
   "available": true,
   "otaRoomKey": null,
   "rooms": {
     "business": {
-      "rate": 1265,
-      "rack": 2300,
-      "left": 12,
-      "roomName": "Business Class Room"
+      "rate": null
     },
     "executive": {
       "rate": 1815,
       "rack": 3300,
-      "left": 5,
+      "left": 3,
       "roomName": "Executive Class Room"
     },
     "deluxe": {
-      "rate": null
+      "rate": 3850,
+      "rack": 7000,
+      "left": 3,
+      "roomName": "Deluxe Suite"
     }
   },
   "source": "STAAH booking engine · WatchMyRate"
