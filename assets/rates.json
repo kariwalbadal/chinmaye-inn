@@ -1,22 +1,25 @@
 {
-  "updated": "2026-12-06T00:35:14.078Z",
+  "updated": "2026-12-06T12:20:01.624Z",
   "night": "tonight",
   "checkin": "2026-12-06",
-  "roomName": "Executive Class Room",
-  "direct": 1815,
-  "strikethrough": 3300,
+  "roomName": "Business Class Room",
+  "direct": 1265,
+  "strikethrough": 2300,
   "otas": [],
   "savingsPct": null,
   "available": true,
   "otaRoomKey": null,
   "rooms": {
     "business": {
-      "rate": null
+      "rate": 1265,
+      "rack": 2300,
+      "left": 9,
+      "roomName": "Business Class Room"
     },
     "executive": {
       "rate": 1815,
       "rack": 3300,
-      "left": 3,
+      "left": 1,
       "roomName": "Executive Class Room"
     },
     "deluxe": {
