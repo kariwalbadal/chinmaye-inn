@@ -276,3 +276,32 @@ if (rateStrip) {
     })
     .catch(() => {});
 }
+
+/* ---------- STAAH SwiftBook date-search bar (lazy) ----------
+   The vendor script must carry id="propInfo" (it reads its own query
+   string from that element). It is injected only when the Stay section
+   is close, so it never competes with the hero for bandwidth. */
+const availBox = document.getElementById("avail");
+const availHost = availBox && availBox.querySelector(".Configure-quickBook-Widget[data-widget-src]");
+if (availHost) {
+  const reveal = () => { if (availHost.childElementCount) { availBox.hidden = false; return true; } return false; };
+  const loadWidget = () => {
+    if (document.getElementById("propInfo")) return;
+    new MutationObserver((_, mo) => { if (reveal()) mo.disconnect(); })
+      .observe(availHost, { childList: true });
+    const s = document.createElement("script");
+    s.id = "propInfo";
+    s.src = availHost.dataset.widgetSrc;
+    s.async = true;
+    document.body.appendChild(s);
+  };
+  const staySection = document.getElementById("stay");
+  if ("IntersectionObserver" in window && staySection) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); loadWidget(); }
+    }, { rootMargin: "800px 0px" });
+    io.observe(staySection);
+  } else {
+    window.addEventListener("load", loadWidget);
+  }
+}

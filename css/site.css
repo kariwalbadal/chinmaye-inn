@@ -828,3 +828,23 @@ body.menu-open { overflow: hidden; }
   li.on-desktop { display: list-item; }
   p.on-desktop { display: block; }
 }
+
+
+/* booking: SwiftBook date-search bar in the Stay section */
+.avail[hidden] { display: none; }
+.avail { margin: 0 0 clamp(28px, 5vw, 48px); }
+.avail-label { margin: 0 0 10px; font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--wine); }
+/* The vendor bar injects its own theme (grey box, Inter, tan button) with
+   !important, so these overrides need !important too. */
+.avail .MbsSearchWidget { margin: 0 !important; background: #fff !important; border: 1px solid var(--wine); }
+.avail .Configure-quickBook-Widget,
+.avail .Configure-quickBook-Widget input,
+.avail .Configure-quickBook-Widget button,
+.avail .Configure-quickBook-Widget select { font-family: var(--sans) !important; }
+.avail .MbsSearchWidget .lbl { letter-spacing: .14em; opacity: .7; }
+.avail .MbsSearchWidget .searchBtn {
+  min-height: 36px; padding: 0 22px; border-radius: 0 !important;
+  background-color: var(--gold) !important; border: 1px solid var(--gold) !important; color: var(--ink) !important;
+  font-size: .74rem; letter-spacing: .18em;
+}
+.avail .MbsSearchWidget .searchBtn:hover { background-color: var(--gold-bright) !important; border-color: var(--gold-bright) !important; }

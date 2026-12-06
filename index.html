@@ -34,7 +34,7 @@
   <link rel="preload" as="image" fetchpriority="high"
         imagesrcset="assets/img/hero-facade-800.jpg 800w, assets/img/hero-facade-1080.jpg 1080w, assets/img/hero-facade-1400.jpg 1400w"
         imagesizes="100vw">
-  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/site.css?v=3">
 
   <script type="application/ld+json">
 {
@@ -419,6 +419,15 @@
             <button class="btn btn-gold btn-small js-book" type="button" data-purpose="stay">Book online</button>
           </div>
           <p class="rate-strip-note" id="rs-note"></p>
+        </div>
+
+        <!-- STAAH SwiftBook date-search bar. The script is injected by js/main.js
+             when this section nears the viewport; the block stays hidden until
+             the bar has actually rendered, so a blocked script leaves no gap. -->
+        <div class="avail" id="avail" hidden>
+          <p class="avail-label">Check availability · official website</p>
+          <div id="quickbook-widget-521MlGI4D1b3PShzU5qcksfhSVPQozjQ5Mjk=-521MlGI4D1b3PShzU5qcksfhSVPQozjQ5Mjk=" class="Configure-quickBook-Widget"
+               data-widget-src="https://www.swiftbook.io/cwplugin/displaywidget/preview/booking-service.min.js?propertyId=521MlGI4D1b3PShzU5qcksfhSVPQozjQ5Mjk=&amp;scriptId=521MlGI4D1b3PShzU5qcksfhSVPQozjQ5Mjk="></div>
         </div>
 
         <div class="rooms">
