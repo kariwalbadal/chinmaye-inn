@@ -1,8 +1,20 @@
 # Rates pipeline — runbook
 
 **What the visitor sees:** the "Tonight's direct rate" strip on the homepage and
-per-room prices on the room cards. Fed by `assets/rates.json`, which a GitHub
-Action refreshes 4× a day from the hotel's own STAAH booking engine.
+per-room prices on the room cards.
+
+**Where the numbers come from (since Dec 2026):** the page asks the hotel's STAAH
+booking engine directly, in the visitor's browser, on every visit
+(`js/main.js`, "live rates" block). A price, an "only N left" or a "sold out" is
+shown only while the engine itself is saying it at that moment. Rule from the
+hotel: *the site may say "sold out" only if the booking engine says sold out.*
+
+`assets/rates.json` — the snapshot a GitHub Action refreshes 4× a day — is now
+the **fallback** (used when the engine can't be reached from the browser) and
+the source of the OTA comparison. Because a snapshot can be hours old, the page
+shows it with its "checked at" time and never lets it say "sold out" or
+"only N left"; a room with no rate in the snapshot gets a neutral
+"check availability" link instead.
 
 ## The pipeline
 
@@ -16,8 +28,10 @@ Action refreshes 4× a day from the hotel's own STAAH booking engine.
    date outright ("Next open date: Tue 25 Aug") rather than showing nothing.
 3. If a sellable rate was found, the workflow commits `assets/rates.json` and the
    site deploy picks it up.
-4. The front end (`js/main.js`) hides the strip entirely if the file is older
-   than 36 h or has no rate — it never shows an empty box.
+4. The front end (`js/main.js`) uses this file only when the live engine call
+   fails or is slow (it waits 4 s, shows the snapshot, and switches to the
+   engine's answer if that still arrives). It ignores the file if it is older
+   than 36 h, is for a night that has passed, or has no rate.
 
 ## The alarms (who finds out, and how)
 
@@ -41,7 +55,10 @@ Action refreshes 4× a day from the hotel's own STAAH booking engine.
    public identifiers. Open `https://booking.chinmaye.in` in a browser, view
    DevTools → Network → the `bedataguest` request, and copy the fresh
    `PropertyId`, `X-Api-Key` and RoomIDs into the constants at the top of
-   `scripts/fetch-rates.mjs`.
+   `scripts/fetch-rates.mjs`. **The page keeps its own copy:** update the
+   `ENGINE` block in `js/main.js` too (key + RoomIDs; it reads the property ID
+   from the booking link in `js/booking-config.js`). Until then the page falls
+   back to the snapshot — it never invents a "sold out".
 4. **Health check failed with "no sellable rate"** → this now means nothing is
    sellable for a whole month, so it is almost always a feed break, not a real
    sellout. Check the booking engine by hand (`https://booking.chinmaye.in`). If
