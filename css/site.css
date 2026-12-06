@@ -807,6 +807,8 @@ body.menu-open { overflow: hidden; }
   font-family: var(--sans); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase;
   background: var(--wine); color: var(--ivory); padding: 6px 12px;
 }
+/* no OTA comparison in the feed means no "Save x%" text — don't draw the empty badge */
+.rate-strip-save:empty { display: none; }
 .rate-strip-otas { margin: 0; font-size: .82rem; opacity: .85; max-width: none; }
 .rate-strip-otas s { opacity: .6; }
 .rate-strip-otas strong { color: var(--wine); font-weight: 600; letter-spacing: .04em; }
