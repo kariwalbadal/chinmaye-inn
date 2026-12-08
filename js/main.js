@@ -166,8 +166,18 @@ if (modal && form) {
     modal.showModal();
   }
 
+  // Stay CTAs are real links to the booking engine (so the address is in the
+  // page itself); the click still opens the dialog, exactly as a button did.
   document.querySelectorAll(".js-book").forEach((btn) => {
-    btn.addEventListener("click", () => openBooking(btn.dataset.purpose, btn.dataset.room || ""));
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openBooking(btn.dataset.purpose, btn.dataset.room || "");
+    });
+    if (btn.tagName === "A") {
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); btn.click(); }
+      });
+    }
   });
   document.querySelectorAll(".js-book-link").forEach((a) => {
     a.addEventListener("click", (e) => {

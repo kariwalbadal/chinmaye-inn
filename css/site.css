@@ -145,6 +145,8 @@ a { color: inherit; }
   transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
 }
 .btn:active { transform: translateY(1px); }
+/* Stay CTAs are <a> elements; keep the metrics a <button> had so nothing shifts. */
+a.btn.js-book { line-height: normal; text-align: center; }
 .btn-small { min-height: 44px; padding: 9px 20px; font-size: .74rem; }
 
 .btn-gold { background: var(--gold); color: var(--ink); }
