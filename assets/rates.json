@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-31T00:05:06.116Z",
+  "updated": "2026-12-31T11:24:01.133Z",
   "night": "tonight",
   "checkin": "2026-12-31",
   "roomName": "Business Class Room",
-  "direct": 1980,
-  "strikethrough": 3300,
+  "direct": 1680,
+  "strikethrough": 2800,
   "otas": [],
   "savingsPct": null,
   "available": true,
   "otaRoomKey": null,
   "rooms": {
     "business": {
-      "rate": 1980,
-      "rack": 3300,
+      "rate": 1680,
+      "rack": 2800,
       "left": 9,
       "roomName": "Business Class Room"
     },
